@@ -192,6 +192,9 @@
 import React, { useState } from 'react';
 import AgentSidebar from "./AgentSidebar";
 
+const API_URL = process.env.REACT_APP_API_URL;
+
+
 const AddListing = () => {
   const [formData, setFormData] = useState({
     location: '',
@@ -225,7 +228,7 @@ const AddListing = () => {
     });
 
     try {
-const res = await fetch('http://localhost:5500/api/listings', {
+const res = await fetch(`${API_URL}/listings`, {
   method: 'POST',
   body: formDataToSend,
   credentials: 'include' // <-- REQUIRED for session to work
